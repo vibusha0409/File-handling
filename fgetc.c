@@ -103,7 +103,37 @@ It means:
 2. Store it in ch.
 3. Check whether the result is EOF.
 4. If it isn't EOF, print the character.
+
+    #include <stdio.h>
+
+int main()
+{
+    FILE *fp;
+    int ch;
+
+    fp = fopen("data.txt", "r");
+
+    ch = fgetc(fp);
+    ch = fgetc(fp);
+    ch = fgetc(fp);
+
+    printf("%c", ch);
+
+    fclose(fp);
+
+    return 0;
+}
 5. Repeat until the end of the file.
 EOF means End Of File.
 
 Important: fgetc() returns an int, not a char, because it must also represent the special EOF value. For reliable EOF checking, use int ch.
+    Every time fgetc() executes, it reads one character and moves to the next position.
+Execution	Character stored in ch
+First fgetc()	C
+Second fgetc()	O
+Third fgetc()	M
+After the third execution:
+printf("%c", ch);
+
+
+Remember, ch currently contains M.
